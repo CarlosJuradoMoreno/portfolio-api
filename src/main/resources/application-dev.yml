@@ -1,0 +1,28 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/portfolio}
+    username: ${DB_USERNAME:portfolio}
+    password: ${DB_PASSWORD:portfolio}
+
+app:
+  security:
+    jwt:
+      secret: dev-secret-key-must-be-at-least-256-bits-long-for-hs256-algorithm
+      expiration-ms: 86400000
+    admin:
+      username: admin
+      # BCrypt hash of "admin" — NEVER use this in production
+      password-hash: $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173
+
+logging:
+  level:
+    com.portfolio.api: DEBUG
+    org.hibernate.SQL: DEBUG

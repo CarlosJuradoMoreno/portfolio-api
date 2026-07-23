@@ -1,0 +1,2 @@
+-- Reserved for future schema migration.
+-- Demo data is managed separately via classpath:db/demo (active only on "demo" Spring profile).
