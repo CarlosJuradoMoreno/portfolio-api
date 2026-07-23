@@ -37,7 +37,7 @@ public class TechnologyEntity {
     @ManyToMany(mappedBy = "technologies")
     private Set<ProjectEntity> projects = new HashSet<>();
 
-    protected TechnologyEntity() {}
+    public TechnologyEntity() {}
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }

@@ -72,7 +72,7 @@ public class ProjectEntity {
     @Column(name = "version", nullable = false)
     private Long version;
 
-    protected ProjectEntity() {}
+    public ProjectEntity() {}
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
